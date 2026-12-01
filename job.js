@@ -5,6 +5,7 @@ let SkillsValue = "Placeholder Text";
 let ResumeValue = "jobprofile.html";
 let ContactValue = "Placeholder Text";
 let ComposingEmail = false;
+let Notifications = ["You've got mail!"];
 
 function EditProfile() {
     let View = document.getElementById("viewing-card");
@@ -74,3 +75,9 @@ function Compose() {
 function Mark() {
 
 }
+
+function ShowNotification() {
+    alert(Notifications[0]);
+}
+
+//ShowNotification()

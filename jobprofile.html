@@ -19,7 +19,7 @@
 </div>
 
 <div class="col-sm-4" class="card" style="width: 40px; height: 40px; border: 5px solid darkcyan; border-right: 5px solid darkcyan; background-color: cyan; position: absolute; top: 0px; left: 0px;">
-        <a href="jobhp.html"><-</a>
+        <a href="index.html"><-</a>
 </div>
 
 <div class="col-sm-4" class="card" id="viewing-card" style="word-wrap: break-word; width: 700px; border: 5px solid darkcyan; background-color: cyan; position: absolute; top: 50px; visibility: visible;">
@@ -27,8 +27,8 @@
         <p id ="about">Placeholder Text</p>
     <h2>Skills</h2>
         <p id = "skills">Placeholder Text</p>
-    <a href="jobprofile.html" style="font-size: x-large; text-decoration: underline;">Resume</a>
-    <h2>Contact Info</h2>
+    <a id="resume-link" href="#" style="font-size: x-large; text-decoration: underline;">Resume</a>
+    <h2>Upload Resume</h2><form action="/api/profile/resume" method="POST" enctype="multipart/form-data"><input type="file" name="resume" accept=".pdf,.doc,.docx" required><button type="submit" class="btn">Upload Resume</button></form><p id="resume-status"></p><h2>Contact Info</h2>
         <p id ="contact">Placeholder Text</p>
     <a><button type="button" onclick="EditProfile()" class="prof-edit">Edit Profile</button></a>
 </div>
@@ -63,6 +63,6 @@
 </div>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="job.js"></script>
+<script src="job.js"></script><script>fetch("/api/profile").then(r=>r.json()).then(p=>{if(p.resume_path){let a=document.getElementById("resume-link");a.href=p.resume_path;a.target="_blank";document.getElementById("resume-status").textContent="Resume uploaded."}else document.getElementById("resume-link").textContent="No resume uploaded"});</script>
 </body>
 </html>
